@@ -1,0 +1,69 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f5f7fa;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  padding-top: 72px;
+}
+
+.main-content > div:last-child {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 72px 0 0 0;
+  background: rgba(15, 23, 42, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1100;
+}
+
+.mobile-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  width: 280px;
+  height: calc(100vh - 72px);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  z-index: 1200;
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 861px) {
+  .mobile-overlay,
+  .mobile-drawer {
+    display: none;
+  }
+}

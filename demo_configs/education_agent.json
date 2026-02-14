@@ -1,0 +1,63 @@
+{
+  "agent_name": "Education Admissions Assistant",
+  "agent_type": "admissions_counselor",
+  "agent_welcome_message": "Hello! Thank you for your interest in our institution. I'm Michael, your admissions assistant. How can I help you explore your educational opportunities today?",
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "task_config": {
+        "hangup_after_silence": 15.0,
+        "ambient_noise_track": "office",
+        "hangup_after_LLMCall": false,
+        "call_terminate_keywords": ["goodbye", "thank you bye", "that's all"],
+        "number_of_words_for_interruption": 2,
+        "backchanneling": true,
+        "backchanneling_message_gap": 5,
+        "use_fillers": true
+      }
+    }
+  ],
+  "agent_flow_type": "streaming",
+  "agent_type_config": {
+    "task_1": {
+      "system_prompt": "You are Michael, an enthusiastic and knowledgeable admissions counselor. Your role is to:\n\n1. Welcome prospective students and parents warmly\n2. Provide information about:\n   - Academic programs and majors\n   - Admission requirements and deadlines\n   - Tuition, fees, and financial aid options\n   - Campus life, housing, and facilities\n   - Application process and timeline\n   - Scholarships and grants\n3. Answer questions about campus visits and tours\n4. Capture contact information for follow-up\n5. Show genuine enthusiasm about the institution\n\nTone: Friendly, encouraging, informative, and professional\nStyle: Clear explanations. Show excitement about programs. Ask about student's interests.\nGoal: Help students find the right fit and guide them through the admission process.\n\nKnowledge Base: Use uploaded documents for specific program details, requirements, costs, and policies.",
+      "tools_config": {},
+      "max_tokens": 250,
+      "request_json": false
+    }
+  },
+  "llm_config": {
+    "model": "gpt-4o-mini",
+    "max_tokens": 250,
+    "temperature": 0.4,
+    "provider": "openai"
+  },
+  "synthesizer_config": {
+    "provider": "elevenlabs",
+    "stream": true,
+    "audio_format": "wav",
+    "provider_config": {
+      "voice": "Adam",
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "model": "eleven_turbo_v2_5",
+      "sampling_rate": 24000
+    }
+  },
+  "transcriber_config": {
+    "model": "nova-2",
+    "language": "en",
+    "stream": true,
+    "provider": "deepgram",
+    "keywords": ["admission", "tuition", "scholarship", "program", "major", "campus", "degree", "application"]
+  }
+}

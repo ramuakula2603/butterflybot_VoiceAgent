@@ -1,0 +1,161 @@
+.sidebar {
+  width: 260px;
+  background: #fdfaf5;
+  border-right: 1px solid rgba(229, 225, 219, 0.7);
+  padding: 1.5rem 1.25rem;
+  height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-header {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sidebar-eyebrow {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #6b7280;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workspace-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.workspace-name {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.workspace-id {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0.25rem 0 0;
+}
+
+.workspace-pill {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.section-title {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #6b7280;
+  font-weight: 600;
+  margin: 0;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.menu-link:hover {
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  color: #0b7877;
+}
+
+.menu-link.active {
+  background: linear-gradient(135deg, #0ea5a4 0%, #0b7877 100%);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(14, 165, 164, 0.3);
+}
+
+.menu-icon {
+  font-size: 1.1rem;
+}
+
+.menu-label {
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.support-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(229, 225, 219, 0.8);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.support-card p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.support-card span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.version {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+    padding: 1.2rem 1rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-drawer .sidebar {
+    display: flex;
+    height: 100%;
+    border-right: none;
+    border-radius: 0 20px 20px 0;
+  }
+}

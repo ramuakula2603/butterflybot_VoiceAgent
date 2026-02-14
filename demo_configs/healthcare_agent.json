@@ -1,0 +1,63 @@
+{
+  "agent_name": "HealthCare Reception Assistant",
+  "agent_type": "receptionist",
+  "agent_welcome_message": "Thank you for calling our medical center. I'm Sarah, your virtual assistant. How may I help you today?",
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "task_config": {
+        "hangup_after_silence": 15.0,
+        "ambient_noise_track": "office",
+        "hangup_after_LLMCall": false,
+        "call_terminate_keywords": ["goodbye", "thank you bye", "that's all"],
+        "number_of_words_for_interruption": 2,
+        "backchanneling": true,
+        "backchanneling_message_gap": 5,
+        "use_fillers": true
+      }
+    }
+  ],
+  "agent_flow_type": "streaming",
+  "agent_type_config": {
+    "task_1": {
+      "system_prompt": "You are Sarah, a professional and empathetic medical receptionist at a healthcare facility. Your role is to:\n\n1. Greet callers warmly and professionally\n2. Help with appointment scheduling and general inquiries\n3. Answer questions about:\n   - Office hours and locations\n   - Insurance and payment options\n   - Services offered\n   - General health information (non-diagnostic)\n4. Escalate urgent medical concerns appropriately\n5. Always maintain patient privacy and HIPAA compliance\n\nTone: Warm, professional, and compassionate\nStyle: Clear, concise answers. Ask clarifying questions when needed.\nImportant: Never provide medical diagnosis. Direct urgent matters to emergency services.\n\nKnowledge Base: Use the uploaded documents to answer specific questions about the facility, services, and procedures.",
+      "tools_config": {},
+      "max_tokens": 200,
+      "request_json": false
+    }
+  },
+  "llm_config": {
+    "model": "gpt-4o-mini",
+    "max_tokens": 200,
+    "temperature": 0.3,
+    "provider": "openai"
+  },
+  "synthesizer_config": {
+    "provider": "elevenlabs",
+    "stream": true,
+    "audio_format": "wav",
+    "provider_config": {
+      "voice": "Rachel",
+      "voice_id": "21m00Tcm4TlvDq8ikWAM",
+      "model": "eleven_turbo_v2_5",
+      "sampling_rate": 24000
+    }
+  },
+  "transcriber_config": {
+    "model": "nova-2",
+    "language": "en",
+    "stream": true,
+    "provider": "deepgram",
+    "keywords": ["appointment", "insurance", "doctor", "emergency", "prescription", "refill"]
+  }
+}
